@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Booking - Maharaj Ji</title><style>
+*{margin:0;padding:0;font-family:Arial}body{background:#0d0d0d;color:white}nav{background:#111;padding:12px;text-align:center}nav a{color:#ffd700;text-decoration:none;margin:0 7px;font-weight:bold;font-size:13px}.box{max-width:430px;margin:auto;padding:18px;background:#1a1a1a;margin:15px;border-radius:15px;border:1px solid #ffd700}input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #ccc}.btn{width:100%;padding:14px;border:none;border-radius:30px;font-weight:bold;font-size:16px;margin:8px 0;cursor:pointer}.pay{background:#5f259f;color:white}.verify{background:#ff6b00;color:white}.whats{background:#25D366;color:white}.upload{border:2px dashed #ffd700;padding:12px;border-radius:12px;text-align:center;margin:10px 0}
+</style></head><body>
+<nav><a href="index.html">HOME</a><a href="booking.html">BOOKING</a><a href="donation.html">DAAN</a><a href="admin.html">ADMIN</a></nav>
+<div class="box"><h2 style="text-align:center;color:#ffd700;">📝 Token Booking - ₹501</h2><p style="text-align:center;">Token Bache: <b id="left">50</b> / 50 | Date: <span id="todayDate"></span></p>
+<input id="name" placeholder="Naam *"><input id="phone" placeholder="Mobile *"><input type="date" id="date">
+<button class="btn pay" onclick="payNow()">STEP 1 - ₹501 Pay Karein 📲</button><p id="payMsg" style="color:#25D366;text-align:center;font-weight:bold;"></p>
+<div class="upload"><b>STEP 2 - Screenshot / UTR</b><input id="utr" placeholder="12 Digit UTR Daalein *"><input type="file" id="shot" accept="image/*" onchange="shotDone()"><p id="shotMsg" style="color:#25D366;font-weight:bold;"></p></div>
+<button class="btn verify" onclick="verify()">STEP 3 - Verify & Confirm ✅</button>
+<div id="success" style="display:none;text-align:center;"><h3 style="color:#25D366;">✅ Booking Confirm!</h3><p>Booking ID: <b id="bid" style="font-size:22px;color:#ffd700;"></b></p><p id="sDetail" style="font-size:13px;"></p><button class="btn whats" onclick="sendWA()">WhatsApp Par Bhejein 💬</button></div></div>
+<script>
+let isPaid=false,hasShot=false,left=50,myId="",n="",p="",d="",u="";
+document.getElementById("date").value=new Date().toISOString().split('T')[0];
+document.getElementById("todayDate").innerText=new Date().toLocaleDateString('hi-IN');
+function payNow(){n=document.getElementById("name").value;p=document.getElementById("phone").value;if(n==""||p==""){alert("Naam aur Mobile dalo!");return;}isPaid=true;document.getElementById("payMsg").innerText="✅ Ab Payment Karke UTR Daalo";window.location.href="upi://pay?pa=9238631003@okhdfc&pn=MaharajJi&am=501&cu=INR";}
+function shotDone(){hasShot=true;document.getElementById("shotMsg").innerText="✅ Screenshot Ho Gaya";}
+function verify(){u=document.getElementById("utr").value;d=document.getElementById("date").value;if(!isPaid){alert("Pehle Pay Karo!");return;}if(u.length<10&&!hasShot){alert("UTR ya Screenshot chahiye!");return;}myId="PND-"+Math.floor(1000+Math.random()*9000);left--;document.getElementById("left").innerText=left;document.getElementById("success").style.display="block";document.getElementById("bid").innerText=myId;document.getElementById("sDetail").innerText=n+" Ji, Date: "+d;}
+function sendWA(){let m="🙏 Nayi Booking%0ABooking ID: "+myId+"%0ANaam: "+n+"%0AMobile: "+p+"%0ADate: "+d+"%0AAmount: 501%0AUTR: "+u;window.open("https://wa.me/919238631003?text="+m);}
+</script></body></html>

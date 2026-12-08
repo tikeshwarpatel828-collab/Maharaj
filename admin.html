@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel - Maharaj Ji</title><style>
+*{margin:0;padding:0;font-family:Arial}body{background:#111;color:white;padding:15px}.box{max-width:430px;margin:auto}.card{background:#1a1a1a;border:1px solid #ffd700;padding:16px;border-radius:15px;margin:12px 0;text-align:center}.card b{color:#ffd700;font-size:28px}input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none}.btn{width:100%;padding:13px;border:none;border-radius:30px;font-weight:bold;margin:6px 0;cursor:pointer}.gold{background:#ffd700}.green{background:#25D366;color:white}.red{background:red;color:white}table{width:100%;font-size:13px;margin-top:10px}td{padding:8px;border-bottom:1px solid #333}
+</style></head><body>
+<div class="box"><h2 style="text-align:center;color:#ffd700;">🔐 ADMIN PANEL</h2><p style="text-align:center;font-size:13px;">Sirf Maharaj Ji Ke Liye</p>
+<input type="password" id="pass" placeholder="Password Daalein - maharaj123"><button class="btn gold" onclick="login()">Login Karein</button>
+<div id="panel" style="display:none;">
+<div class="card"><h3>💰 AAJ KI KAMAI</h3><b id="earn">₹0</b><p>50 Token x ₹501 = Max ₹25,050</p></div>
+<div class="card"><h3>📊 AAJ KI BOOKING</h3><b><span id="booked">0</span> / 50</b><p>Bache: <span id="left">50</span></p><button class="btn green" onclick="addFake()">+ 1 Booking Add Karein (Test)</button><button class="btn red" onclick="closeToken()">🚫 Aaj Ke Token Band Karein</button></div>
+<div class="card"><h3>📋 AAJ KI LIST</h3><table id="list"><tr><td><b>Naam</b></td><td><b>Mobile</b></td><td><b>ID</b></td></tr></table></div>
+</div></div>
+<script>
+let booked=0,left=50;
+function login(){let p=document.getElementById("pass").value;if(p=="maharaj123"){document.getElementById("panel").style.display="block";alert("Welcome Maharaj Ji!");}else{alert("Galat Password!");}}
+function addFake(){if(left<=0){alert("Token Full!");return;}booked++;left--;document.getElementById("booked").innerText=booked;document.getElementById("left").innerText=left;document.getElementById("earn").innerText="₹"+(booked*501);let t=document.getElementById("list");let r=t.insertRow();r.insertCell(0).innerText="Bhakt "+booked;r.insertCell(1).innerText="98XXX XXXXX";r.insertCell(2).innerText="PND-"+(1000+booked);}
+function closeToken(){left=0;document.getElementById("left").innerText=0;alert("Aaj ke token band ho gaye!");}
+</script></body></html>

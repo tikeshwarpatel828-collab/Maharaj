@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Daan - Maharaj Ji</title><style>
+*{margin:0;padding:0;font-family:Arial}body{background:#fff7e6}nav{background:#111;padding:12px;text-align:center}nav a{color:#ffd700;text-decoration:none;margin:0 7px;font-weight:bold;font-size:13px}.box{max-width:430px;margin:auto;padding:18px;background:white;margin-top:15px;border-radius:15px;text-align:center}.btn{display:block;padding:14px;border-radius:30px;text-decoration:none;font-weight:bold;margin:8px 0;color:white}.amt{display:inline-block;padding:12px 18px;border:2px solid #ff6b00;border-radius:20px;margin:5px;font-weight:bold;cursor:pointer}
+</style></head><body>
+<nav><a href="index.html">HOME</a><a href="booking.html">BOOKING</a><a href="donation.html">DAAN</a><a href="admin.html">ADMIN</a></nav>
+<div class="box"><h2>💛 Daan / Seva 💛</h2><p style="margin:10px 0;font-size:14px;line-height:1.6;">Pendarwa Dham ke vikas, bhandara aur gaushala ke liye daan karein.</p>
+<div><span class="amt" onclick="setAmt(101)">₹101</span><span class="amt" onclick="setAmt(501)">₹501</span><span class="amt" onclick="setAmt(1100)">₹1100</span><span class="amt" onclick="setAmt(5100)">₹5100</span></div>
+<input id="amtInput" placeholder="Apni Rashi Likhein - Jaise 501" style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:10px;">
+<a class="btn" style="background:#5f259f" href="#" onclick="donate()">💛 DAAN KAREIN VIA UPI</a>
+<p style="font-size:12px;color:#666;">Daan ke baad screenshot WhatsApp par bhej dein, raseed mil jayegi.</p></div>
+<script>
+function setAmt(v){document.getElementById("amtInput").value=v;}
+function donate(){let a=document.getElementById("amtInput").value;if(!a){alert("Rashi to dalo bhai!");return;}window.location.href="upi://pay?pa=9238631003@okhdfc&pn=DhamDaan&am="+a+"&cu=INR";}
+</script></body></html>
